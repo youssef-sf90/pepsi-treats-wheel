@@ -1,0 +1,62 @@
+import type { Config } from './types';
+
+export const DEFAULT_CONFIG: Config = {
+  prizes: [
+    {
+      id: 'manicure',
+      nameEn: 'Base manicure',
+      nameAr: 'مانيكير أساسي',
+      icon: 'polish',
+      odds: 10,
+      dailyCap: 5,
+      totalCap: 30,
+    },
+    {
+      id: 'blowout',
+      nameEn: 'Pepsi blowout + hair treatment',
+      nameAr: 'سشوار بيبسي مع علاج للشعر',
+      icon: 'dryer',
+      odds: 10,
+      dailyCap: 5,
+      totalCap: 30,
+    },
+    {
+      id: 'treats-merch',
+      nameEn: 'Pepsi Treats merch',
+      nameAr: 'هدية من بيبسي تريتس',
+      icon: 'gift',
+      odds: 40,
+      dailyCap: null,
+      totalCap: null,
+    },
+    {
+      id: 'notboring-merch',
+      nameEn: 'Not Boring merch',
+      nameAr: 'هدية من Not Boring',
+      icon: 'sparkle',
+      odds: 40,
+      dailyCap: null,
+      totalCap: null,
+    },
+  ],
+  slices: [
+    { id: 's1', prizeId: 'manicure' },
+    { id: 's2', prizeId: 'treats-merch' },
+    { id: 's3', prizeId: 'blowout' },
+    { id: 's4', prizeId: 'notboring-merch' },
+    { id: 's5', prizeId: 'manicure' },
+    { id: 's6', prizeId: 'treats-merch' },
+    { id: 's7', prizeId: 'blowout' },
+    { id: 's8', prizeId: 'notboring-merch' },
+  ],
+  settings: {
+    pin: '1234',
+    pacing: true,
+    openTime: '10:00',
+    closeTime: '22:00',
+    showLabels: false,
+    sound: true,
+    defaultLang: 'ar',
+    resultSeconds: 20,
+  },
+};
