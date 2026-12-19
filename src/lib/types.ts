@@ -6,7 +6,15 @@ export type IconName =
   | 'bag'
   | 'star'
   | 'retry'
-  | 'can';
+  | 'can'
+  | 'nails'
+  | 'pouch'
+  | 'hairband'
+  | 'hat'
+  | 'mirror'
+  | 'sticker'
+  | 'pillow'
+  | 'tshirt';
 
 export type Lang = 'ar' | 'en';
 
@@ -42,6 +50,8 @@ export interface Settings {
 }
 
 export interface Config {
+  /** Bumped when the default prize list changes, so iPads drop an outdated saved setup. */
+  version?: number;
   prizes: Prize[];
   slices: Slice[];
   settings: Settings;

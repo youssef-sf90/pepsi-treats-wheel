@@ -25,9 +25,15 @@ function slicePath(start: number, end: number, r: number) {
 }
 
 export function sliceColors(n: number, i: number) {
-  // Alternate pink / cream. With an odd count the last slice would touch another of the same colour, so it goes white.
-  if (n % 2 === 1 && i === n - 1) return { bg: WHITE, fg: PINK };
-  return i % 2 === 0 ? { bg: CREAM, fg: PINK } : { bg: PINK, fg: CREAM };
+  const cream = { bg: CREAM, fg: PINK };
+  const pink = { bg: PINK, fg: CREAM };
+  const white = { bg: WHITE, fg: PINK };
+  // Even count: cream / pink. Odd count divisible by 3 (e.g. 9): cream / pink / white in threes.
+  if (n % 2 === 0) return i % 2 === 0 ? cream : pink;
+  if (n % 3 === 0) return [cream, pink, white][i % 3];
+  // Any other odd count: alternate, and the last slice goes white so two slices of one colour never touch.
+  if (i === n - 1) return white;
+  return i % 2 === 0 ? cream : pink;
 }
 
 interface Props {
@@ -101,7 +107,7 @@ const Wheel = forwardRef<SVGGElement, Props>(function Wheel({ config, lang, size
         {n > 1 &&
           slices.map((_, i) => {
             const p = polar(R_SLICE, i * a - a / 2);
-            return <line key={i} x1={0} y1={0} x2={p.x} y2={p.y} stroke={PINK} strokeOpacity={0.25} strokeWidth={1.5} />;
+            return <line key={i} x1={0} y1={0} x2={p.x} y2={p.y} stroke={PINK} strokeOpacity={0.35} strokeWidth={2} />;
           })}
       </g>
 

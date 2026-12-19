@@ -95,6 +95,12 @@ body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
 .pointer-inner.kick { animation: kick 0.12s ease-out; }
 @keyframes kick { 0% { transform: rotate(0); } 40% { transform: rotate(-16deg); } 100% { transform: rotate(0); } }
 
+/* sticker decorations */
+.deco { position: absolute; z-index: 1; pointer-events: none; transform: rotate(var(--rot, 0deg)); animation: bob 6s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(120, 0, 30, 0.18)); }
+@keyframes bob { 0%, 100% { transform: rotate(var(--rot, 0deg)) translateY(0); } 50% { transform: rotate(calc(var(--rot, 0deg) * 0.6)) translateY(-1vh); } }
+.attract .lockup-wrap, .attract .pill, .wheel-screen .header, .wheel-box, .wheel-screen .pill { position: relative; z-index: 2; }
+.result-card .card-sticker { position: absolute; width: clamp(110px, 13vh, 160px); bottom: -28px; inset-inline-end: -26px; transform: rotate(10deg); filter: drop-shadow(0 8px 14px rgba(120, 0, 30, 0.3)); }
+
 /* result */
 .result-overlay {
   position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;

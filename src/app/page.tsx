@@ -170,6 +170,7 @@ export default function Kiosk() {
       <main className="kiosk attract" onClick={start}>
         {langBtn}
         <Sparkles color="pink" />
+        <Decor set="attract" />
         <div className="lockup-wrap">
           <img className="lockup" src={`/brand/lockup-${lang}-t.png`} alt={lang === 'ar' ? 'تستاهل تريتس عالماشي - زيرو سكر' : 'Treat yourself with zero sugar'} />
           <div
@@ -188,6 +189,7 @@ export default function Kiosk() {
   return (
     <main className={`kiosk wheel-screen ${spinning ? 'spinning' : ''}`}>
       <div className="streaks" />
+      <Decor set="wheel" />
       {!spinning && screen === 'wheel' && langBtn}
       <div className="header">
         <img src={`/brand/header-${lang}.png`} alt="" />
@@ -205,6 +207,7 @@ export default function Kiosk() {
             <div className="sticker">{t('deserve', lang)}</div>
             <img className="spark" src="/brand/sparkle-pink.svg" alt="" style={{ position: 'absolute', top: '18%', left: '7%' }} />
             <img className="spark" src="/brand/sparkle-pink.svg" alt="" style={{ position: 'absolute', top: '34%', right: '8%', width: 30, animationDelay: '0.8s' }} />
+            <img className="card-sticker" src="/brand/stickers/deserve-treat.webp" alt="" />
             <div className="won">{t('youWon', lang)}</div>
             <div className="icon">
               <Icon name={won.icon} />
@@ -235,6 +238,41 @@ function Sparkles({ color }: { color: 'pink' | 'cream' }) {
     <>
       {spots.map((s, i) => (
         <img key={i} className="spark" src={`/brand/sparkle-${color}.svg`} alt="" style={{ top: s.top, left: s.left, width: s.w, animationDelay: s.d }} />
+      ))}
+    </>
+  );
+}
+
+type Deco = { src: string; top?: string; bottom?: string; left?: string; right?: string; h: string; rot: number; delay: string };
+
+const DECOR: Record<'attract' | 'wheel', Deco[]> = {
+  attract: [
+    { src: 'good-nails', top: '9%', left: '3%', h: '15vh', rot: -10, delay: '0s' },
+    { src: 'can-strawberry', top: '10%', right: '2%', h: '16vh', rot: 9, delay: '1.2s' },
+    { src: 'gloss', top: '44%', left: '-2%', h: '11vh', rot: -14, delay: '2.1s' },
+    { src: 'strawberries', top: '47%', right: '-2%', h: '10vh', rot: 12, delay: '0.6s' },
+    { src: 'cupcake', bottom: '3%', left: '4%', h: '14vh', rot: 8, delay: '1.7s' },
+    { src: 'sunglasses', bottom: '5%', right: '3%', h: '8vh', rot: -8, delay: '0.3s' },
+  ],
+  wheel: [
+    { src: 'cup', top: '9%', left: '3%', h: '11vh', rot: -9, delay: '0s' },
+    { src: 'cake', top: '9%', right: '3%', h: '8vh', rot: 10, delay: '1.1s' },
+    { src: 'gloss', top: '47%', left: '-3%', h: '8vh', rot: -12, delay: '0.5s' },
+    { src: 'strawberries', top: '52%', right: '-3%', h: '7vh', rot: 11, delay: '1.6s' },
+  ],
+};
+
+function Decor({ set }: { set: 'attract' | 'wheel' }) {
+  return (
+    <>
+      {DECOR[set].map((d, i) => (
+        <img
+          key={i}
+          className="deco"
+          src={`/brand/stickers/${d.src}.webp`}
+          alt=""
+          style={{ top: d.top, bottom: d.bottom, left: d.left, right: d.right, height: d.h, ['--rot' as string]: `${d.rot}deg`, animationDelay: d.delay }}
+        />
       ))}
     </>
   );

@@ -1,4 +1,4 @@
-import { DEFAULT_CONFIG } from './defaults';
+import { CONFIG_VERSION, DEFAULT_CONFIG } from './defaults';
 import type { Config, Win } from './types';
 
 const CONFIG_KEY = 'pepsi-wheel:config:v1';
@@ -11,7 +11,15 @@ export function loadConfig(): Config {
     const raw = localStorage.getItem(CONFIG_KEY);
     if (!raw) return clone(DEFAULT_CONFIG);
     const parsed = JSON.parse(raw) as Partial<Config>;
+    if ((parsed.version ?? 1) < CONFIG_VERSION) {
+      // Saved setup predates the current prize list: switch to the new defaults but keep PIN and settings.
+      const fresh = clone(DEFAULT_CONFIG);
+      fresh.settings = { ...fresh.settings, ...(parsed.settings ?? {}) };
+      saveConfig(fresh);
+      return fresh;
+    }
     return {
+      version: CONFIG_VERSION,
       prizes: parsed.prizes ?? clone(DEFAULT_CONFIG.prizes),
       slices: parsed.slices ?? clone(DEFAULT_CONFIG.slices),
       settings: { ...DEFAULT_CONFIG.settings, ...(parsed.settings ?? {}) },
